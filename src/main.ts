@@ -4,6 +4,7 @@ import '@fontsource/ibm-plex-sans/400.css'
 import '@fontsource/ibm-plex-mono/400.css'
 import './styles/tokens.css'
 import './styles/base.css'
+import { describeBook, loadBooks } from './data/load.ts'
 
 // M0 skeleton: a paper-coloured 2D canvas. See docs/ARCHITECTURE.md section 7 for M1 onwards.
 const canvas = document.querySelector<HTMLCanvasElement>('#map')!
@@ -19,3 +20,13 @@ function resize() {
 }
 window.addEventListener('resize', resize)
 resize()
+
+// M1: load the book fixture and log it. The map view arrives in M2.
+loadBooks()
+  .then((data) => {
+    const books = Array.from({ length: data.count }, (_, i) => describeBook(data, i))
+    console.info(`Terra Libris: ${data.count} books loaded`)
+    console.table(books.map(({ title, author, kind, region, place, era, storyShape }) => ({ title, author, kind, region, place, era, storyShape })))
+    console.info('First book in full:', books[0])
+  })
+  .catch((err) => console.error('Terra Libris: book data failed to load', err))

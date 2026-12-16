@@ -106,7 +106,7 @@ Kept from the old plan: columnar `books.bin`, offline pipeline, Open Library cov
 | Search | minisearch 7.2 | Titles, authors, themes |
 | UI | Vanilla TS + CSS, a few custom elements | Sidebar, chips, lists, tooltip |
 | Fonts | @fontsource Newsreader, IBM Plex Sans, IBM Plex Mono | Self-hosted |
-| Offline build | Node scripts (tsx), umap-js, an embedding model, an LLM for feel tags | Runs on the Mac, writes `public/data/` |
+| Offline build | Node 24 scripts (built-in TypeScript stripping, no tsx), umap-js, an embedding model, an LLM for feel tags | Runs on the Mac, writes `public/data/` |
 | Deploy | GitHub Pages on push to `main` | Same as other repos |
 
 Removed: three, @types/three, camera-controls, troika-three-text. Dropped from the plan: d3-force at runtime (offline overlap removal only), d3-delaunay (no constellation mesh).
@@ -198,9 +198,11 @@ Baseline ("most liked books"): about 5,000 widely read, well-rated books from Op
 | `year`, `pages` | Int16, Uint16 | 4 | |
 | `priority` | Uint16 | 2 | zoom / label rank |
 | `coverId` | Uint32 | 4 | Open Library cover id (0 = none, use typographic fallback) |
-| **total** | | **53** | **10k books ≈ 0.5 MB raw** |
+| **total** | | **49** | **10k books ≈ 0.5 MB raw** |
 
-`books.meta.json`: titles, author names, theme and region names, enum labels, Open Library work ids. `details/{index >> 8}.json`: blurb, subjects, ISBN, fetched on click.
+File header (16 bytes): magic `TLB1`, format version (u16), column count (u16), book count (u32), reserved. Each column follows in the order above, padded to 4 bytes; enum index 0 means unknown. `src/data/schema.ts` holds the column list, the fixed enums (kinds, feel parts, places, eras, story shapes) and the encoder/decoder.
+
+`books.meta.json`: book keys, titles, author names, theme and region names (they change with each catalogue build; fixed enums live in `schema.ts`), later Open Library work ids. `details/{index >> 8}.json`: blurb, subjects, ISBN, fetched on click.
 
 ### User layer (localStorage, exportable JSON, never in git or `public/`)
 
@@ -274,7 +276,7 @@ Tokens stay in `src/styles/tokens.css`. Region hues: slate `#3B6978` (Mind & cos
 
 ### M0 Project skeleton (done 2026-12-16)
 
-### M1 Data model and fixture (small)
+### M1 Data model and fixture (done 2026-12-16)
 - `schema.ts` with the enums and `books.bin` layout; encoder/decoder with a round-trip test.
 - `scripts/import-prototype.ts`: the 153 prototype books split in two. Book facts (themes, feel parts, setting, story shape) go to `public/data/`; Facundo's status and ratings go to `data/user/facundo.json` (gitignored), loaded through the user-layer import (D1).
 - Done when: the fixture loads and logs 153 records with all tags intact, and `public/data/` holds no status or rating.

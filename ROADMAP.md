@@ -2,14 +2,13 @@ Updated: 2026-12-16
 
 ## Now
 
-1. M1 Data model and fixture: enums, `books.bin` layout, import the 153 prototype books (book facts public, personal status and ratings to `data/user/`).
+1. M2 Explore from a book: port the prototype (rings, Explore by, style fit filter), with the UX review changes.
 
 ## Next
 
-1. M2 Explore from a book: port the prototype (rings, Explore by, style fit filter).
-2. M3 Reader profile and settings: Goodreads CSV import, fit from ratings, settings screen for feel parts.
-3. M4 Navigation: zoom and pan, semantic zoom, search, cover thumbnails, "More by author".
-4. M5 Catalogue at scale (5,000 baseline books, LLM feel tags). M6 Polish and ship.
+1. M3 Reader profile and settings: Goodreads CSV import, fit from ratings, settings screen for feel parts.
+2. M4 Navigation: zoom and pan, semantic zoom, search, cover thumbnails, "More by author".
+3. M5 Catalogue at scale (5,000 baseline books, LLM feel tags). M6 Polish and ship.
 
 ## Ideas
 
@@ -19,6 +18,14 @@ Updated: 2026-12-16
 - Restore RESEARCH ideas dropped without a reason: 5-reader product check between M4 and M5, blurb at the top of the sidebar, grey for books between regions.
 - Mobile from M2 on: no hover on touch and glyphs too small to tap at full zoom-out, so the sidebar and lists are the main path on a phone.
 - Tag about 200 unfamiliar books with the LLM before M2 ends, to see whether Feel matches hold up off the hand-checked set (80% per part means all six right on only about 26% of books).
+- Sturdier CI, in rough order of value:
+  - Run `npm run lint` and `npm test` in `deploy.yml` before the build, so a failing check blocks the deploy (today only type check and build gate it).
+  - A separate check workflow on pull requests and branches, with deploy only from `main`.
+  - Personal-data guard: fail if `public/` or `dist/` holds shelf, rating or letter fields (the fixture test covers `public/data` only).
+  - Size budget: fail if `books.bin` + meta exceed the section 3 budget (< 1 MB for 10k books) or the JS bundle grows past a set size.
+  - Browser smoke test (Playwright): the app loads, logs or draws 153 books, no console errors; later a select-a-book flow.
+  - Contrast check of `tokens.css` pairs (WCAG AA) and a stricter lint (oxlint type-aware rules or a formatter) once the code grows.
+  - Dependabot for npm and GitHub Actions.
 - Fact or fiction twin links (the true story behind a novel and the reverse).
 - Recommended by an author you like (Shepherd-style); readers like you (needs rating data).
 - Audiobook narrator as a relationship (parked: printed books first).
@@ -28,6 +35,7 @@ Updated: 2026-12-16
 
 ## Done
 
+- M1 Data model and fixture: `books.bin` format with round-trip tests, 153 prototype books imported, personal shelf split into `data/user/` (2026-12-16).
 - D6 decided: no familiarity layers or setting; read books, closest read and read counts on region labels anchor the map (2026-12-16).
 - D1 decided: unlisted site (link only, noindex), personal reading data only in the user layer (2026-12-16).
 - Plan reviewed for UX: closest read, Want to read, status marks, rank-based rings, trail, empty states (2026-12-16).
