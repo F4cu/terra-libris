@@ -16,11 +16,15 @@ why each decision was made. The 3D terrain plan was retired on 2026-12-16; do no
 ```bash
 npm install
 npm run dev       # Vite dev server
-npm run build     # type check + build to dist/
+npm run build     # type check (app + Node code) + build to dist/
 npm run preview   # serve dist/
+npm run lint      # oxlint, fails on warnings
+npm test          # node:test over test/**/*.test.ts (schema round-trip, fixture checks)
+npm run data:prototype  # rebuild public/data from data/user/prototype.txt (personal, local only)
 ```
 
-No tests or linter yet. **Pushing to `main` deploys** via `.github/workflows/deploy.yml` (GitHub Pages).
+Scripts and tests run as TypeScript directly on Node 24 (no tsx); import local files with the `.ts`
+extension. CI runs only the type check and build, not lint or tests. **Pushing to `main` deploys** via `.github/workflows/deploy.yml` (GitHub Pages).
 
 ## Architecture rules
 
