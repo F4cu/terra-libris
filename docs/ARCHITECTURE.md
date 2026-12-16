@@ -36,7 +36,7 @@ What the thesis requires of every screen:
 | Position on the map | What is it about? (subject) | Region bubbles; distance from the selected book; two rings |
 | Style fit | Is it told the way I like? | High / Medium / Low filter under the map |
 
-**Overview (nothing selected).** Faint region bubbles with serif labels. Books as glyphs. Glyph shape = kind (circle factual, diamond sci-fi, square novel). Fill: paper = read, grey (`--ink-3`) = unread. Status has its own marks, never a hue, so it survives any fill: **read = heavy ink outline**, **want to read = ink pip in the centre** (a small filled dot). Style fit chips (High, Medium, Low) sit in the legend bar under the map and show or hide unread books. Read books always show. The sidebar lists your read books (see Thesis).
+**Overview (nothing selected).** Faint region bubbles with serif labels that count your reads ("Adventure & survival · 12 read"). Books as glyphs. Glyph shape = kind (circle factual, diamond sci-fi, square novel). Fill: paper = read, grey (`--ink-3`) = unread. Status has its own marks, never a hue, so it survives any fill: **read = heavy ink outline**, **want to read = ink pip in the centre** (a small filled dot). Style fit chips (High, Medium, Low) sit in the legend bar under the map and show or hide unread books. Read books always show. The sidebar lists your read books (see Thesis).
 
 **A selected book.**
 - **Two subject rings** drawn on the fixed map around it: **Similar** (inner: its nearest books) and **Related** (between the rings: the next nearest). Membership is by rank, not a fixed radius: Similar = the nearest *k₁* books, Related = the next *k₂* (start at 12 and 36, tune at 10k). Each ring is drawn at the distance of its last book, so it contains exactly its members and counts stay steady in dense and sparse areas. Ring books are filled (inner) or outlined (outer) in their region colour and keep their status marks; everything else fades. Click a ring to list its books. The Similar list is the default list on select.
@@ -84,7 +84,7 @@ Which parts "Feel" matches on becomes a setting (settings screen, M3), not a chi
 | Three.js, camera-controls, troika text, shaders | Canvas 2D for books and lines, SVG for the few overlays, d3-zoom for pan and zoom | 10k glyphs redraw on Canvas 2D in a few ms; no GPU pipeline to maintain |
 | Eight 0..1 style metrics | Six categorical feel parts + setting + story shape | Matches how readers describe books and makes "same feel" explainable |
 | Draggable attractors, XY pad, seed ridges, height recipes | Parked in Ideas | Not part of the agreed interaction model |
-| Familiarity as contour layers | Rings around a selected book (familiarity layers are an open decision, D6) | The rings answer "how close to this book" directly |
+| Familiarity as contour layers | Rings around a selected book (familiarity layers dropped, D6) | The rings answer "how close to this book" directly |
 | Typed links all at once | One Explore by chip at a time | Keeps the map readable |
 
 Kept from the old plan: columnar `books.bin`, offline pipeline, Open Library covers, user layer outside git, paper-and-ink tokens, fonts, semantic zoom idea, quadtree picking, worker for heavy maths.
@@ -276,8 +276,8 @@ Tokens stay in `src/styles/tokens.css`. Region hues: slate `#3B6978` (Mind & cos
 
 ### M1 Data model and fixture (small)
 - `schema.ts` with the enums and `books.bin` layout; encoder/decoder with a round-trip test.
-- `scripts/import-prototype.ts`: the 153 prototype books (themes, feel parts, setting, story shape, status, ratings) into the new format.
-- Done when: the fixture loads and logs 153 records with all tags intact.
+- `scripts/import-prototype.ts`: the 153 prototype books split in two. Book facts (themes, feel parts, setting, story shape) go to `public/data/`; Facundo's status and ratings go to `data/user/facundo.json` (gitignored), loaded through the user-layer import (D1).
+- Done when: the fixture loads and logs 153 records with all tags intact, and `public/data/` holds no status or rating.
 
 ### M2 Explore from a book (medium) — port of the prototype
 - Map view (canvas + SVG), bubbles, glyph shapes, status colours, tooltip.
@@ -300,16 +300,16 @@ Tokens stay in `src/styles/tokens.css`. Region hues: slate `#3B6978` (Mind & cos
 - Done when: 10k books load in < 1.5 s and pan at 60 fps; feel tags agree with a hand-checked sample of 100 books on ≥ 80% of parts.
 
 ### M6 Polish and ship (medium)
-- Mobile bottom sheet, touch, accessibility pass, contrast check, Night preset, iPhone test, GitHub Pages deploy (D1 first).
+- Mobile bottom sheet, touch, accessibility pass, contrast check, Night preset, iPhone test, GitHub Pages deploy (unlisted, D1).
 
 ---
 
 ## 8. Open decisions
 
-- **D1 Public or private.** Recommendation: public baseline, personal shelf only in the user layer.
+- **D1 Public or private. Decided 2026-12-16: unlisted.** The site is on GitHub Pages and anyone with the link can open it, but it is not linked anywhere and asks search engines not to index it (`noindex` meta tag and `robots.txt`). That keeps it out of search results, but it is not access control. Personal reading data (status, ratings, letters) never goes into `public/` or git: it lives in the user layer and loads from an import file, once per device.
 - **D2 Baseline source.** Recommendation: Open Library dumps + Wikidata; Goodreads only from your own CSV export.
 - **D3 Tagging cost.** LLM tags for 5,000 books cost money once (cached). Recommendation: tag the 153 prototype books first and hand-check them, then batch.
 - **D4 Embedding model.** Recommendation: a small local model; switch only if clusters look poor.
 - **D5 Framework.** Vanilla TS unless the settings screen grows into many forms.
-- **D6 Familiarity layers.** Earlier decision: three familiarity bands in the overview. The rings now cover "how close", so check in M2 whether the overview still needs them.
+- **D6 Familiarity layers. Decided 2026-12-16: none, and no setting for it.** The map stays anchored to your reads through defaults that need no configuration: read books are always drawn (paper fill, heavy outline) and labelled at every zoom; every unread book names its closest read; each region label counts your reads ("Adventure & survival · 12 read"), so a region with 0 read is visibly new ground. The rings already answer "how close to this book". Revisit only if testers can't tell where their unexplored areas are.
 - **D7 Explore-by label.** "Explore by" is a working label (alternatives: Connect by, Find more by).
