@@ -7,7 +7,13 @@
     <title>Terra Libris</title>
   </head>
   <body>
-    <canvas id="map" role="img" aria-label="Map of books"></canvas>
+    <div class="app">
+      <main class="map-col">
+        <div id="map" role="img" aria-label="Map of books. Use the sidebar to pick a book and move through its lists."></div>
+        <div id="legend" class="legend"></div>
+      </main>
+      <aside id="sidebar" class="sidebar" aria-label="Book details and lists"></aside>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

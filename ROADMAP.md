@@ -6,9 +6,10 @@ Updated: 2026-12-16
 
 ## Next
 
-1. M3 Reader profile and settings: Goodreads CSV import, fit from ratings, settings screen for feel parts.
-2. M4 Navigation: zoom and pan, semantic zoom, search, cover thumbnails, "More by author".
-3. M5 Catalogue at scale (5,000 baseline books, LLM feel tags). M6 Polish and ship.
+1. Decide: closest read rule. Nearest read book on the map agrees with Facundo's hand picks for only 21 of 108 books (48 in the 3 nearest, 83 in the 10 nearest); 88 of 108 hand picks share a theme with the book. Options: keep map distance, rank by shared themes then distance, or blend in feel. `test/model.test.ts` logs the agreement.
+2. M3 Reader profile and settings: Goodreads CSV import, fit from ratings, settings screen for feel parts.
+3. M4 Navigation: zoom and pan, semantic zoom, search, cover thumbnails, "More by author".
+4. M5 Catalogue at scale (5,000 baseline books, LLM feel tags). M6 Polish and ship.
 
 ## Ideas
 

@@ -1,32 +1,134 @@
 import '@fontsource/newsreader/400.css'
+import '@fontsource/newsreader/400-italic.css'
 import '@fontsource/newsreader/600.css'
 import '@fontsource/ibm-plex-sans/400.css'
+import '@fontsource/ibm-plex-sans/500.css'
 import '@fontsource/ibm-plex-mono/400.css'
 import './styles/tokens.css'
 import './styles/base.css'
-import { describeBook, loadBooks } from './data/load.ts'
+import { loadBooks } from './data/load.ts'
+import { clearLayer, emptyLayer, parseImport, type UserLayer } from './data/userLayer.ts'
+import { createMap } from './map/view.ts'
+import { readPalette } from './map/palette.ts'
+import { toCatalog } from './model/catalog.ts'
+import { buildReader, buildScene, lovedBooks, type Reader, type Scene } from './state/scene.ts'
+import { $chip, $fitOn, $ringList, $showHidden, $trail, $user, back, clearSelection, initTrail, jumpTo, selectBook, setUser } from './state/store.ts'
+import { createLegend } from './ui/legend.ts'
+import { createSidebar } from './ui/sidebar.ts'
+import { createTooltip } from './ui/tooltip.ts'
+import { bubblesInWorker, fitInWorker, type FitData } from './worker/client.ts'
 
-// M0 skeleton: a paper-coloured 2D canvas. See docs/ARCHITECTURE.md section 7 for M1 onwards.
-const canvas = document.querySelector<HTMLCanvasElement>('#map')!
-const ctx = canvas.getContext('2d')!
+async function boot() {
+  const data = await loadBooks()
+  await document.fonts.ready
+  const cat = toCatalog(data.count, data.cols, data.meta)
+  const palette = readPalette(data.meta.regions)
+  initTrail(data.meta.keys)
 
-function resize() {
-  const dpr = Math.min(window.devicePixelRatio, 2)
-  canvas.width = Math.round(window.innerWidth * dpr)
-  canvas.height = Math.round(window.innerHeight * dpr)
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-  ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim() || '#F4EFE6'
-  ctx.fillRect(0, 0, window.innerWidth, window.innerHeight)
-}
-window.addEventListener('resize', resize)
-resize()
+  let fit: FitData | null = null
+  let reader: Reader = buildReader(data, cat, $user.get(), null)
+  let scene: Scene
+  let importError = ''
+  let pending = false
 
-// M1: load the book fixture and log it. The map view arrives in M2.
-loadBooks()
-  .then((data) => {
-    const books = Array.from({ length: data.count }, (_, i) => describeBook(data, i))
-    console.info(`Terra Libris: ${data.count} books loaded`)
-    console.table(books.map(({ title, author, kind, region, place, era, storyShape }) => ({ title, author, kind, region, place, era, storyShape })))
-    console.info('First book in full:', books[0])
+  const tooltip = createTooltip(data)
+  const map = createMap(document.querySelector<HTMLElement>('#map')!, data, palette, {
+    select: (i) => selectBook(i),
+    ring: (which) => {
+      $chip.set(null)
+      $ringList.set(which)
+    },
+    clear: () => clearSelection(),
+    hover: (i, x, y) => tooltip.show(i, x, y, reader),
   })
-  .catch((err) => console.error('Terra Libris: book data failed to load', err))
+  const legend = createLegend(document.querySelector<HTMLElement>('#legend')!, (k) => {
+    const next = [...$fitOn.get()] as [boolean, boolean, boolean]
+    next[k] = !next[k]
+    $fitOn.set(next)
+  })
+  const sidebar = createSidebar(document.querySelector<HTMLElement>('#sidebar')!, data, {
+    select: (i) => selectBook(i),
+    jump: (pos) => jumpTo(pos),
+    back: () => back(),
+    chip: (id) => {
+      $showHidden.set(false)
+      $chip.set($chip.get() === id ? null : id)
+    },
+    ring: (which) => {
+      $chip.set(null)
+      $ringList.set(which)
+    },
+    toggleWant: (i) => {
+      const layer = $user.get()
+      const key = data.meta.keys[i]!
+      const shelf = { ...layer.shelf }
+      if (shelf[key]?.status === 'to-read') delete shelf[key]
+      else shelf[key] = { status: 'to-read' }
+      setUser({ ...layer, shelf })
+    },
+    showHidden: () => $showHidden.set(true),
+    importFile: async (file) => {
+      try {
+        setUser(parseImport(await file.text(), file.name))
+        importError = ''
+      } catch (err) {
+        importError = err instanceof Error ? err.message : String(err)
+        update()
+      }
+    },
+    forget: () => {
+      if (!confirm('Remove your reading data from this browser?')) return
+      clearLayer()
+      $user.set(emptyLayer())
+    },
+  })
+
+  function update() {
+    if (pending) return
+    pending = true
+    queueMicrotask(() => {
+      pending = false
+      scene = buildScene({
+        data,
+        cat,
+        reader,
+        trail: $trail.get(),
+        chip: $chip.get(),
+        ringList: $ringList.get(),
+        fitOn: $fitOn.get(),
+        showHidden: $showHidden.get(),
+      })
+      map.render(scene, reader)
+      sidebar.render({ data, scene, reader, trail: $trail.get(), user: $user.get(), importError })
+      legend.render($fitOn.get(), !!reader.fit)
+    })
+  }
+
+  // fit depends only on what is read and how it is rated; Want to read changes skip the worker
+  let fitKey = ''
+  async function onUser(layer: UserLayer) {
+    const loved = lovedBooks(data, layer)
+    const key = data.meta.keys.map((k) => `${layer.shelf[k]?.status === 'read' ? 1 : 0}${layer.shelf[k]?.rating ?? 0}`).join('')
+    if (key !== fitKey) {
+      fitKey = key
+      const base = buildReader(data, cat, layer, null)
+      fit = loved.length ? await fitInWorker(data, loved, base.isRead) : null
+    }
+    reader = buildReader(data, cat, layer, fit)
+    update()
+  }
+
+  for (const store of [$trail, $chip, $ringList, $fitOn, $showHidden]) store.listen(update)
+  $user.listen((layer) => void onUser(layer))
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') clearSelection()
+  })
+
+  void bubblesInWorker(data, map.extent).then((b) => map.setBubbles(b))
+  await onUser($user.get())
+}
+
+boot().catch((err) => {
+  console.error('Terra Libris failed to start', err)
+  document.querySelector('#sidebar')!.textContent = 'The book data failed to load. Reload the page to try again.'
+})
