@@ -1,0 +1,35 @@
+{
+  "name": "terra-libris",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/newsreader": "^5.3.1",
+    "comlink": "^4.4.2",
+    "d3-contour": "^4.0.3",
+    "d3-polygon": "^3.0.2",
+    "d3-quadtree": "^3.0.2",
+    "d3-scale": "^4.0.3",
+    "d3-selection": "^3.0.1",
+    "d3-zoom": "^3.0.1",
+    "minisearch": "^7.2.0",
+    "nanostores": "^1.5.5"
+  },
+  "devDependencies": {
+    "@types/d3-contour": "^3.0.6",
+    "@types/d3-polygon": "^3.0.2",
+    "@types/d3-quadtree": "^3.0.6",
+    "@types/d3-scale": "^4.0.9",
+    "@types/d3-selection": "^3.0.14",
+    "@types/d3-zoom": "^3.0.9",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}

@@ -1,0 +1,27 @@
+/* Colour and type tokens. Source of truth: docs/ARCHITECTURE.md section 5. */
+:root {
+  --paper: #F4EFE6;
+  --paper-salmon: #FFF1E5;
+  --paper-deep: #E9E0D0;
+  --rule: #CFC4B2;
+  --ink: #262A33;
+  --ink-2: #5B5E66;
+  --ink-3: #8A8C91;
+  --terracotta: #C85A32;
+  --slate: #3B6978;
+  --ochre: #D4A359;
+  --sage: #6B8E78;
+  --plum: #7E5A73;
+
+  /* Explore by lines: ink for every chip (docs/ARCHITECTURE.md section 5) */
+  --link: var(--ink);
+
+  /* Status marks: never a hue (docs/ARCHITECTURE.md section 5) */
+  --status-read-outline: var(--ink);
+  --status-want-pip: var(--ink);
+  --glyph-unread: var(--ink-3);
+
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}

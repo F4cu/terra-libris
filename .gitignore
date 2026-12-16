@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Offline pipeline cache (embeddings, LLM scores, source dumps)
+data/cache/
+data/sources/
+
+# Personal reading data stays local (decision D1 in docs/ARCHITECTURE.md)
+data/user/
+
+# Environment variables
+.env
+.env.local
+
+# OS files
+.DS_Store
+
+# Claude Code worktrees, plan-mode files and handoffs (local only)
+.claude/worktrees/
+.claude/plans/
+.claude/handoff/

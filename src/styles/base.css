@@ -1,0 +1,2 @@
+html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); font: 14px/20px var(--font-sans); }
+#map { position: fixed; inset: 0; width: 100vw; height: 100dvh; display: block; touch-action: none; }
