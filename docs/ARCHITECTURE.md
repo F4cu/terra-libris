@@ -291,7 +291,8 @@ Tokens stay in `src/styles/tokens.css`. Region hues: slate `#3B6978` (Mind & cos
 - User layer, Goodreads CSV import, shelf and ratings in localStorage, JSON export.
 - Cold start: a reader with no history picks 3 to 5 books they know before seeing the map.
 - Fit computed from the imported ratings; dislike penalty; settings screen for feel parts and fit weights.
-- Done when: a new reader can import a CSV and get sensible High / Medium / Low splits, and Facundo's letters are still reproduced.
+- "My profile" page: a dashboard of the reader's style next to the map (the map shows subjects relative to read books, the profile shows how the reader likes a book told). Shelf stats, the six feel parts with Look for / Fine / Avoid traits, a radar of the fit weights, the big-idea exception, average rating by the map's themes, topics to explore. Reads only user-layer data. Open: whether it is also the settings screen. Reference: claude.ai/artifact/JHcAzJwnegriBs7SNScAmm; details in `docs/RESEARCH.md` section 3.
+- Done when: a new reader can import a CSV and get sensible High / Medium / Low splits, Facundo's letters are still reproduced, and the profile page shows the reader's fitted weights and traits, not the defaults.
 
 ### M4 Navigation (medium)
 - Zoom and pan (d3-zoom), semantic zoom levels, label manager, search, cover thumbnail lists, "More by author" row.

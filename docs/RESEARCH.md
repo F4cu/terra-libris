@@ -1,6 +1,6 @@
 # Terra Libris: product research and proposed plan changes
 
-Updated: 2026-12-16 (familiarity slider decision added)
+Updated: 2026-12-17 (My profile page added)
 Purpose: check the plan in `ARCHITECTURE.md` from a product design angle before the first commit. Three questions:
 
 1. Has something like this been done, and what can we take from it?
@@ -157,6 +157,28 @@ Facundo dropped the 3D elevation: the app stays a 2D map, zoom comes later. Styl
 - The six feel-part chips move to a settings screen later; similar-subject and closest-read chips are replaced by the rings.
 - Prototype: https://claude.ai/artifact/8a6jWb6t9dsXxESxG2Dfc9
 - ARCHITECTURE.md rewritten for 2D on 2026-12-16.
+
+### My profile page (proposed 2026-12-17, M3)
+
+The map and a profile page do two different jobs and complement each other:
+- **The map** is the reference for subjects: what books are about and how they relate to the books you have read (position = subject).
+- **My profile** is the reference for you: a dashboard of how you like a book told (style), plus a summary of your shelf. It is the readable face of the `ReaderProfile`, so style fit on the map stops being a black box.
+
+Reference dashboard, built by hand from Facundo's Goodreads snapshot and style answers: https://claude.ai/artifact/JHcAzJwnegriBs7SNScAmm. What it shows:
+- **Headline**: one sentence that sums up the style ("Direct, going somewhere, with real stakes").
+- **Shelf stats**: books read and rated, five-star count, did not finish, reading now, leisure vs work books, books a year.
+- **Style, how it's told**: the six feel parts (pace, drive, voice, shape, tone, prose), each with traits sorted into Look for / Fine / Avoid as chips the reader can move, and a one-line reason from their own reads ("Enemy at the Gates was dropped for its switching").
+- **Weight of each part**: a radar of the fit weights (prose 1.5, shape 1.3, pace / drive / voice 1, tone 0.6), with each part's share of the style score.
+- **The big-idea exception**: a mind-bending concept buys about one grade of harder style (`trade.idea` in `ReaderProfile`).
+- **Subject, what it's about**: average rating by theme, kept apart from style on purpose; work and self-help below the line as not leisure.
+- **Exploring next**: stretch topics sorted into Keen / Maybe / Not for me.
+- Table view of everything, and "copy as text".
+
+Open questions before building:
+- **What is computed and what is entered.** In the artifact the chips, reasons and theme groups are hand-written. In the app, shelf stats and rating by theme come from the import; weights and Look for / Avoid need either fitting from ratings (section 3, path 1) or the reader's answers. A radar of default weights is the same for every reader, so it only means something once weights are fitted or edited.
+- **Profile page vs settings screen.** Moving a chip or a weight changes style fit on the map, so the profile page may be the settings screen rather than a second place to edit the same thing.
+- **Themes.** The artifact's theme groups are hand-made; the app should use the map's regions and themes so the two views share names.
+- **Personal data.** Everything on the page is user-layer data (ratings, shelves), so it stays in localStorage and `data/user/`, never in `public/`.
 
 ### (Superseded by "2D, not 3D") How the 2D decisions translate to the 3D terrain
 

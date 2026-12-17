@@ -8,7 +8,7 @@ Updated: 2026-12-17
 
 1. Decide: what to prototype and research before M3 (book input is one open question, see Ideas).
 2. Decide: closest read rule. Nearest read book on the map agrees with Facundo's hand picks for only 21 of 108 books (48 in the 3 nearest, 83 in the 10 nearest); 88 of 108 hand picks share a theme with the book. Options: keep map distance, rank by shared themes then distance, or blend in feel. `test/model.test.ts` logs the agreement.
-3. M3 Reader profile and settings: fit from ratings, settings screen for feel parts. How readers add their books is open (see Ideas).
+3. M3 Reader profile and settings: fit from ratings, settings screen for feel parts, and a "My profile" page: a dashboard of my style (feel-part weights, look for / fine / avoid per part, average rating by theme, topics to explore, shelf stats). The map shows subjects relative to my read books; the profile shows how I like a book told. Reference: claude.ai/artifact/JHcAzJwnegriBs7SNScAmm; see `docs/RESEARCH.md` section 3. How readers add their books is open (see Ideas).
 4. M4 Navigation: zoom and pan, semantic zoom, search, cover thumbnails, "More by author".
 5. M5 Catalogue at scale (5,000 baseline books, LLM feel tags). M6 Polish and ship.
 
