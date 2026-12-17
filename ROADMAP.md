@@ -1,4 +1,4 @@
-Updated: 2026-12-16
+Updated: 2026-12-17
 
 ## Now
 
@@ -6,13 +6,15 @@ Updated: 2026-12-16
 
 ## Next
 
-1. Decide: closest read rule. Nearest read book on the map agrees with Facundo's hand picks for only 21 of 108 books (48 in the 3 nearest, 83 in the 10 nearest); 88 of 108 hand picks share a theme with the book. Options: keep map distance, rank by shared themes then distance, or blend in feel. `test/model.test.ts` logs the agreement.
-2. M3 Reader profile and settings: Goodreads CSV import, fit from ratings, settings screen for feel parts.
-3. M4 Navigation: zoom and pan, semantic zoom, search, cover thumbnails, "More by author".
-4. M5 Catalogue at scale (5,000 baseline books, LLM feel tags). M6 Polish and ship.
+1. Decide: what to prototype and research before M3 (book input is one open question, see Ideas).
+2. Decide: closest read rule. Nearest read book on the map agrees with Facundo's hand picks for only 21 of 108 books (48 in the 3 nearest, 83 in the 10 nearest); 88 of 108 hand picks share a theme with the book. Options: keep map distance, rank by shared themes then distance, or blend in feel. `test/model.test.ts` logs the agreement.
+3. M3 Reader profile and settings: fit from ratings, settings screen for feel parts. How readers add their books is open (see Ideas).
+4. M4 Navigation: zoom and pan, semantic zoom, search, cover thumbnails, "More by author".
+5. M5 Catalogue at scale (5,000 baseline books, LLM feel tags). M6 Polish and ship.
 
 ## Ideas
 
+- How readers add their books: Goodreads CSV import in the app, a questionnaire, or both. For prototyping, `npm run data:goodreads` turns a Goodreads export into a reading file and the dev server loads it by default.
 - Related-books shelf under the map: a horizontal strip as wide as the map with cover thumbnails of the current list (ring, Explore by results), so the sidebar keeps only the selected book and the filters. Check it against the mobile bottom sheet and the map height it costs.
 - Author in one place: "More by author" row always in the sidebar, Author chip only for map lines (today both, plus RESEARCH's halo and trail).
 - Regions and kinds from the data at M5: the 5 regions and factual / sci-fi / novel come from 153 books and have no room for fantasy, romance, mystery or YA. Keep M2's legend easy to change.
