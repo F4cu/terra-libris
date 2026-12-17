@@ -24,6 +24,7 @@ async function boot() {
   const cat = toCatalog(data.count, data.cols, data.meta)
   const palette = readPalette(data.meta.regions)
   initTrail(data.meta.keys)
+  if (import.meta.env.DEV) await loadDevDefault()
 
   let fit: FitData | null = null
   let reader: Reader = buildReader(data, cat, $user.get(), null)
@@ -126,6 +127,19 @@ async function boot() {
 
   void bubblesInWorker(data, map.extent).then((b) => map.setBubbles(b))
   await onUser($user.get())
+}
+
+/**
+ * Prototyping default: on the dev server only, a browser with no reading data starts from
+ * data/user/goodreads.json (npm run data:goodreads). It is not saved to localStorage, so Import and
+ * Remove still work. The file is gitignored, and the glob sits behind import.meta.env.DEV, so it never
+ * reaches a build or the deployed site.
+ */
+async function loadDevDefault() {
+  if (Object.keys($user.get().shelf).length) return
+  const files = import.meta.glob<string>('/data/user/goodreads.json', { query: '?raw', import: 'default' })
+  const load = files['/data/user/goodreads.json']
+  if (load) $user.set(parseImport(await load(), 'goodreads.json'))
 }
 
 boot().catch((err) => {

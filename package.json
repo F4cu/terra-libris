@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "lint": "oxlint --deny-warnings src scripts test",
     "test":"node --test \"test/**/*.test.ts\"",
-    "data:prototype": "node scripts/import-prototype.ts"
+    "data:prototype": "node scripts/import-prototype.ts",
+    "data:goodreads": "node scripts/import-goodreads.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",
