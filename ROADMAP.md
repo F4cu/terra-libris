@@ -2,7 +2,8 @@ Updated: 2026-12-17
 
 ## Now
 
-1. M2 Explore from a book: port the prototype (rings, Explore by, style fit filter), with the UX review changes.
+1. Update `docs/ARCHITECTURE.md` for the extended thesis: explore outside the bubble from an anchor, with the tension between the two as the USP. Adopt prototype "Vary one thing" (claude.ai/artifact/3suu9tSsk8rkHAbAQ6aQ9b) as M2's explore model, and split Feel into Mood and Style. See `docs/RESEARCH.md`, "Stepping out of the bubble from an anchor", and section 4 change 12.
+2. M2 Explore from a book: port the prototype with the new explore model (Explore by one dimension, distance slider, trails with a bridge book, close ring and related bubble, Same / Different tooltip), the style fit filter and the UX review changes.
 
 ## Next
 
@@ -13,6 +14,9 @@ Updated: 2026-12-17
 5. M5 Catalogue at scale (5,000 baseline books, LLM feel tags). M6 Polish and ship.
 
 ## Ideas
+
+- Touch preview for explore: first tap shows the Same / Different tooltip, second tap makes the book the anchor (phones have no hover, and the trail boxes are gone).
+- Style fit after the Mood / Style split: use the five Style parts only, and leave mood to the explore control.
 
 - How readers add their books: Goodreads CSV import in the app, a questionnaire, or both. For prototyping, `npm run data:goodreads` turns a Goodreads export into a reading file and the dev server loads it by default.
 - Related-books shelf under the map: a horizontal strip as wide as the map with cover thumbnails of the current list (ring, Explore by results), so the sidebar keeps only the selected book and the filters. Check it against the mobile bottom sheet and the map height it costs.
@@ -38,6 +42,7 @@ Updated: 2026-12-17
 
 ## Done
 
+- Thesis extended: explore outside the bubble from an anchor; the USP is the tension between the two. Prototypes A (tabs), B (master slider, rejected) and C ("Vary one thing", current direction) (2026-12-17).
 - M1 Data model and fixture: `books.bin` format with round-trip tests, 153 prototype books imported, personal shelf split into `data/user/` (2026-12-16).
 - D6 decided: no familiarity layers or setting; read books, closest read and read counts on region labels anchor the map (2026-12-16).
 - D1 decided: unlisted site (link only, noindex), personal reading data only in the user layer (2026-12-16).

@@ -1,6 +1,6 @@
 # Terra Libris: product research and proposed plan changes
 
-Updated: 2026-12-17 (My profile page added)
+Updated: 2026-12-17 (thesis extended: anchor plus stepping out of the bubble; explore prototypes A to C)
 Purpose: check the plan in `ARCHITECTURE.md` from a product design angle before the first commit. Three questions:
 
 1. Has something like this been done, and what can we take from it?
@@ -9,7 +9,7 @@ Purpose: check the plan in `ARCHITECTURE.md` from a product design angle before 
 
 Section 4 lists the concrete changes to the plan. Nothing in `ARCHITECTURE.md` has been changed yet.
 
-## Product thesis (Facundo, 2026-12-16)
+## Product thesis (Facundo, 2026-12-16, extended 2026-12-17)
 
 Existing book maps show the catalogue, with no point of reference. People judge new things from personal experience, and the books you've read are your experience. Terra Libris anchors every view to them: what you've read is the ground you stand on, and everything else is described from there.
 
@@ -17,6 +17,16 @@ What follows from it:
 - Every unread book is described relative to a read one: "Like *The Wager*, but…" (the artifact's "closest to" and "what's different" fields become the default tooltip line).
 - Familiarity layers are always on; exploring starts from a selected book (see section 3).
 - Cold start: a reader with no history picks 3 to 5 books, films or stories they know before seeing the map, so there is always a reference.
+
+**Extended 2026-12-17: step out of the bubble, from an anchor.** Research with readers showed they want help leaving their information bubble, and the literature warns that recommendation algorithms build echo chambers (section 2). But a jump to something unrelated feels random and gets ignored. Terra Libris wants both: encourage readers to explore outside the bubble, and keep a book they know as the point of reference for every step out.
+
+**The USP is the tension between the two.** Familiarity (converging on what you know) and divergence (getting out of the bubble) are usually separate features: "more like this" in one place, "surprise me" in another. Here they are one control. You pick a book you have read, pick one thing to change, and choose how far it moves. Everything else stays as close to the anchor as possible, so the further you go, the more you can still say why a book is there.
+
+What follows from the extension:
+- **One thing changes at a time.** The reader picks a single dimension to vary (Subject, Mood, Style, Story type, Setting); the others are held as close as possible.
+- **Distance is explicit and the reader sets it.** A slider from Same to Far for that dimension, shown warm (close) to cold (far) on the slider and on the map.
+- **Every far book has a way back.** Results come as short trails: anchor, a bridge book one stop closer, then the book at this distance. From an unread start, the trail ends on a book the reader has read.
+- **Same and different are always spelled out** against the anchor, never as a single score.
 
 ---
 
@@ -152,7 +162,7 @@ Selecting a book shows typed relationships, each a toggle chip with its own line
 Facundo dropped the 3D elevation: the app stays a 2D map, zoom comes later. Style fit no longer needs height:
 - **Style fit** = best weighted match of the six feel parts against any book the reader rated 4-5 stars (prose 1.5, shape 1.3, pace/drive/voice 1, tone 0.6). On Facundo's data it tracks his hand letters (mean A .88, B .74, C .71, D .65). Weak spot: one hard love (Blindsight) can lift similar hard books.
 - Shown as three chips, **High / Medium / Low fit** (thirds of the reader's unread books, so reader-relative), that show or hide books on the map and in lists. Read books always show. Dot size was tried and was hard to read.
-- **Selected book** (view "D · Map + rings"): fixed map, two rings around the book (Similar inside, Related between rings; ring books in region colour), an "Explore by" row of short chips, one at a time: Author, Feel, Setting, Story shape, Stretch. Stretch = books inside the subject rings that match the selected book on at most 2 of the 6 feel parts (same subject, told differently), best fit first. Each draws lines to matching books anywhere on the map. Feel, setting, story shape and fit are shown as text in the sidebar.
+- **Selected book** (view "D · Map + rings", explore chips superseded on 2026-12-17 by "Stepping out of the bubble from an anchor"): fixed map, two rings around the book (Similar inside, Related between rings; ring books in region colour), an "Explore by" row of short chips, one at a time: Author, Feel, Setting, Story shape, Stretch. Stretch = books inside the subject rings that match the selected book on at most 2 of the 6 feel parts (same subject, told differently), best fit first. Each draws lines to matching books anywhere on the map. Feel, setting, story shape and fit are shown as text in the sidebar.
 - Fact vs fiction is not a link: it is shown by glyph shape (diamond, square, dot) as in the original prototype.
 - The six feel-part chips move to a settings screen later; similar-subject and closest-read chips are replaced by the rings.
 - Prototype: https://claude.ai/artifact/8a6jWb6t9dsXxESxG2Dfc9
@@ -179,6 +189,35 @@ Open questions before building:
 - **Profile page vs settings screen.** Moving a chip or a weight changes style fit on the map, so the profile page may be the settings screen rather than a second place to edit the same thing.
 - **Themes.** The artifact's theme groups are hand-made; the app should use the map's regions and themes so the two views share names.
 - **Personal data.** Everything on the page is user-layer data (ratings, shelves), so it stays in localStorage and `data/user/`, never in `public/`.
+
+### Stepping out of the bubble from an anchor (prototyped 2026-12-17)
+
+Prototypes of the extended thesis, built on the "Explore from a book" model. All three use Facundo's shelf and the 153 prototype books (plus five added for the Author case); feel, setting, story type and subjects are Claude's estimates per book.
+
+| | Prototype | Model | What we learned |
+|---|---|---|---|
+| A | Stay close or step out, https://claude.ai/artifact/HVjWPj8J2LhVhitWa2fvhb | Two tabs. Familiar: additive chips (Author, Feel, Setting, Story shape). Diverge: one stretch at a time, trails of up to 3 books | The chosen chip must be the thread through every book on a trail, and books 2 and 3 are compared with the first. Two modes split the idea in two. |
+| B | How far from this book, https://claude.ai/artifact/Qrfju7jLx2MhXByJKsRkfK | One master slider replaces the tabs; chips switch off and grey out as you slide | Rejected: the chips changed behaviour along the slider (multi-select near, single-select far), which was inconsistent. |
+| C | Vary one thing, https://claude.ai/artifact/3suu9tSsk8rkHAbAQ6aQ9b | Pick one dimension; the slider moves only that dimension; everything else is held close | Current direction. Details below. |
+
+**Model of prototype C (Facundo's calls, 2026-12-17)**
+- **Explore by** (label he chose over "Vary"): single-select chips Subject, Mood, Style, Story type, Setting. Author is no longer a dimension; "More by author" stays as its own row (section 3).
+- **Slider** titled "<Dimension> variation", with stops per dimension and a count of books at each:
+  - Subject: Same / Close / Related / Different / Far (same main subject, shared subject, same region, nearby on the map, elsewhere)
+  - Mood: Same / Related / Different / Opposite (same tone, same mood family, contemplative step, gripping vs light)
+  - Style: Same / Close / Mixed / Different / Opposite (how many of the five style parts match)
+  - Story type: Same / Similar / Different
+  - Setting: Same / Other era / Other place / Far
+- **Feel split into Mood and Style.** Feel compared as a count of six parts let tone be outvoted: a light, funny book matched a dark one because pace and voice agreed (Hitler's Horses vs Dungeon Crawler Carl). Mood is now the main tone, in three families: gripping (tense, dark), light (funny, warm) and contemplative (reflective, full of wonder). Style is pace, drive, voice, structure and prose. Matches StoryGraph and Whichbook (mood as its own axis) and NoveList (tone separate from pace and style). The feel part "shape" is renamed **Structure**, and "Story shape" is renamed **Story type**.
+- **Trails at every stop**: anchor, a bridge book one stop closer, then a book at this stop.
+- **Map**: warm-to-cold colour (terracotta, ochre, pale blue, slate) on dots and slider; read books carry a small ink centre dot, the anchor is a ring with a dot. Region bubbles are neutral grey and fade when they hold no anchor or trail book. A solid **close** ring around the anchor is a fixed reference; a dashed **related** bubble grows with the slider up to the Related-level stop, then stays put, so further books sit visibly outside it. No trail lines: they made the map hard to read.
+- **Tooltip carries the explanation** (the side panel no longer lists trail boxes): the stop for the varied dimension, then two columns, Same and Different, comma-separated, with the new value after a colon ("Setting: Mountains, 1945–1990"); the varied dimension in bold. Same is a muted ochre, Different is slate; orange read as an error.
+
+**Open questions**
+- **Touch has no hover.** With the trail boxes gone, phones lose the Same / Different explanation. Option: first tap shows the tooltip, second tap makes the book the anchor.
+- **Style fit and the Mood / Style split.** Fit still weighs all six feel parts (tone at 0.6). Decide whether fit should use the five Style parts only, with Mood left to the explore control.
+- **How it meets the rings.** Prototype C replaces "Explore by" chips plus Stretch from the 2D model below. The two rings (Similar, Related) map onto the close ring and the related bubble, but on the Subject dimension only.
+- **Reader test.** Can a reader say why a far book is on the trail, and do they pick one from beyond the related bubble? This is the measure of the USP.
 
 ### (Superseded by "2D, not 3D") How the 2D decisions translate to the 3D terrain
 
@@ -211,5 +250,7 @@ Ordered by impact. Say which to apply, or all of them.
 9. **Friend overlay.** Load a second shelf (CSV or shared link) as an outline layer of their peaks, plus "books you both rated 4+". This is the one way to bring word of mouth, the top discovery channel, into the map. *(New, M7 or Ideas)*
 10. **Second view: where books are set.** A world-map view by setting, with the same filters. Cheap once the pipeline extracts the setting. *(Ideas)*
 11. **Add a product check before the big build.** New milestone between M4 and M5: 5 readers of different types (Facundo plus 4 others) each use the MVP for 20 minutes. Measure whether they can say why a book sits where it does, and whether they find one book they want to read. *(Section 6)*
+
+12. **Explore = vary one thing from an anchor (added 2026-12-17).** Extend the Thesis with the bubble tension, and replace M2's "Explore by" chips and Stretch with prototype C: Explore by Subject, Mood, Style, Story type or Setting; a per-dimension distance slider; trails with a bridge book; Same / Different tooltip. Split Feel into Mood and Style in the data model. *(Thesis, Product model, M2, `books.bin` feel fields)*
 
 Changes 1 to 4 and 8 cost little and change the feel most. 6 and 9 add scope; 9 also raises the privacy decision D1 again, because it means shared shelves.
