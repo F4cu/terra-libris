@@ -85,14 +85,19 @@ export function createSidebar(el: HTMLElement, data: BookData, act: SidebarActio
          <p class="hint">No reading data on this device yet. Import your reading file to see your read books, closest reads and style fit. It stays in this browser.</p>
          <p><button class="btn" data-action="import">Import reading file</button></p>
          <p class="hint">Or click any book on the map to explore from it.</p>`
-    return body + footer(user, input.importError)
+    // with no data the body already offers the import button; show only an import error then
+    const empty = !Object.keys(user.shelf).length
+    const err = input.importError ? `<p class="error" role="alert">${esc(input.importError)}</p>` : ''
+    return body + (empty ? err : footer(user, input.importError))
   }
 
   function footer(user: UserLayer, error: string): string {
     const n = Object.keys(user.shelf).length
     const err = error ? `<p class="error" role="alert">${esc(error)}</p>` : ''
-    if (!n) return err
-    return `${err}<p class="side-footer">Reading data: ${n} books${user.source ? ` from ${esc(user.source)}` : ''}, kept in this browser only.
+    if (!n)
+      return `${err}<p class="side-footer">No reading data in this browser, so no book shows as read.
+        <button class="link" data-action="import">Import reading file</button></p>`
+    return `${err}<p class="side-footer">Reading data: ${n} books${user.source ? ` from ${esc(user.source)}` : ''}.
       <button class="link" data-action="import">Replace</button> · <button class="link" data-action="forget">Remove</button></p>`
   }
 

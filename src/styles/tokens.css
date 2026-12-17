@@ -16,10 +16,10 @@
   /* Explore by lines: ink for every chip (docs/ARCHITECTURE.md section 5) */
   --link: var(--ink);
 
-  /* Status marks: never a hue (docs/ARCHITECTURE.md section 5) */
-  --status-read-outline: var(--ink);
-  --status-want-pip: var(--ink);
-  --glyph-unread: var(--ink-3);
+  /* Glyph status (docs/ARCHITECTURE.md section 5): read = its region hue, want to read = outline only */
+  --status-want-outline: var(--ink);
+  --status-selected-outline: var(--ink);
+  --glyph-other: #C4C0B8;
 
   --font-serif: "Newsreader", Georgia, serif;
   --font-sans: "IBM Plex Sans", system-ui, sans-serif;

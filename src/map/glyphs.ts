@@ -1,8 +1,6 @@
 // Book glyphs on the canvas. Shape = kind (circle factual, diamond sci-fi, square novel).
-// Status is a mark, never a hue: read = heavy ink outline, want to read = ink pip.
+// Fill = status: read = its region colour, want to read = empty with an ink outline, other = light grey.
 import type { Palette } from './palette.ts'
-
-export const KIND_SHAPES = ['circle', 'diamond', 'square'] as const
 
 export function glyphPath(ctx: CanvasRenderingContext2D, kind: number, x: number, y: number, r: number) {
   ctx.beginPath()
@@ -23,38 +21,34 @@ export function glyphPath(ctx: CanvasRenderingContext2D, kind: number, x: number
 
 export interface GlyphStyle {
   r: number
-  fill: string
-  /** Thin edge that separates touching glyphs (paper) or outlines an outer-ring book (region hue). */
+  /** Null = empty (want to read). */
+  fill: string | null
   edge: string
   edgeWidth: number
-  read: boolean
-  want: boolean
   alpha: number
-  /** Heavier read outline for the selected book. */
+  /** Heavy ink outline around the selected book. */
   selected?: boolean
 }
 
 export function drawGlyph(ctx: CanvasRenderingContext2D, p: Palette, kind: number, x: number, y: number, s: GlyphStyle) {
   ctx.globalAlpha = s.alpha
   glyphPath(ctx, kind, x, y, s.r)
-  ctx.fillStyle = s.fill
-  ctx.fill()
+  if (s.fill) {
+    ctx.fillStyle = s.fill
+    ctx.fill()
+  } else {
+    // empty glyph: paper inside, so lines and bubbles do not show through
+    ctx.fillStyle = p.paper
+    ctx.fill()
+  }
   ctx.lineWidth = s.edgeWidth
   ctx.strokeStyle = s.edge
   ctx.stroke()
-  if (s.read || s.selected) {
-    // the read mark sits outside any ring colouring, so it survives every fill
-    const out = s.edgeWidth > 1.5 ? s.edgeWidth / 2 + 1 : 0
-    glyphPath(ctx, kind, x, y, s.r + out)
-    ctx.lineWidth = s.selected ? 3 : 2
-    ctx.strokeStyle = p.readOutline
+  if (s.selected) {
+    glyphPath(ctx, kind, x, y, s.r + 2.5)
+    ctx.lineWidth = 2.5
+    ctx.strokeStyle = p.selectedOutline
     ctx.stroke()
-  }
-  if (s.want) {
-    ctx.beginPath()
-    ctx.arc(x, y, Math.max(1.6, s.r * 0.4), 0, Math.PI * 2)
-    ctx.fillStyle = p.wantPip
-    ctx.fill()
   }
   ctx.globalAlpha = 1
 }

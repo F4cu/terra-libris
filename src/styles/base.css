@@ -30,10 +30,9 @@ button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .key span { display: inline-flex; align-items: center; gap: 6px; }
 .key .key-gap { margin-left: 10px; }
 .swatch { flex: none; }
-.swatch.is-read > :first-child { fill: var(--paper); stroke: var(--status-read-outline); stroke-width: 2; }
-.swatch.is-other > :first-child { fill: var(--glyph-unread); }
+.swatch.is-want > :first-child { fill: var(--paper); stroke: var(--status-want-outline); stroke-width: 1.6; }
+.swatch.is-other > :first-child { fill: var(--glyph-other); }
 .swatch.is-shape > :first-child { fill: none; stroke: var(--ink-2); stroke-width: 1.4; }
-.swatch .pip { fill: var(--status-want-pip); }
 .fit { display: flex; align-items: center; gap: 10px; }
 .fit span { cursor: help; }
 

@@ -208,17 +208,17 @@ export function createMap(root: HTMLElement, data: BookData, palette: Palette, o
   }
 
   function styleOf(i: number, s: Scene, rd: Reader, linked: Set<number>): GlyphStyle {
-    const read = !!rd.isRead[i]
-    const want = !!rd.isWant[i]
-    const base: GlyphStyle = { r, fill: read ? palette.paper : palette.unread, edge: palette.paper, edgeWidth: 1, read, want, alpha: 1 }
+    const hue = palette.regions[cols.region[i]!] ?? palette.ink3
+    const base: GlyphStyle = rd.isRead[i]
+      ? { r, fill: hue, edge: palette.paper, edgeWidth: 1, alpha: 1 }
+      : rd.isWant[i]
+        ? { r, fill: null, edge: palette.wantOutline, edgeWidth: 1.6, alpha: 1 }
+        : { r, fill: palette.other, edge: palette.paper, edgeWidth: 1, alpha: 1 }
     if (s.sel < 0) return base
     if (i === s.sel) return { ...base, r: r * 1.9, selected: true }
-    const ring = s.rings!.ringOf[i]
-    const hue = palette.regions[cols.region[i]!] ?? palette.ink3
-    if (ring === 1) return { ...base, r: r * 1.1, fill: hue }
-    if (ring === 2) return { ...base, fill: palette.paper, edge: hue, edgeWidth: 2 }
-    if (linked.has(i)) return base
-    return { ...base, alpha: 0.25 }
+    // read books, ring books and linked books keep their status look; other unread books fade
+    if (rd.isRead[i] || s.rings!.ringOf[i] || linked.has(i)) return base
+    return { ...base, alpha: 0.2 }
   }
 
   function drawLabels() {

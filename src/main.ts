@@ -41,7 +41,7 @@ async function boot() {
     clear: () => clearSelection(),
     hover: (i, x, y) => tooltip.show(i, x, y, reader),
   })
-  const legend = createLegend(document.querySelector<HTMLElement>('#legend')!, (k) => {
+  const legend = createLegend(document.querySelector<HTMLElement>('#legend')!, data.meta.regions.map((r) => r.hue), (k) => {
     const next = [...$fitOn.get()] as [boolean, boolean, boolean]
     next[k] = !next[k]
     $fitOn.set(next)

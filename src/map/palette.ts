@@ -7,9 +7,9 @@ export interface Palette {
   ink2: string
   ink3: string
   link: string
-  readOutline: string
-  wantPip: string
-  unread: string
+  wantOutline: string
+  selectedOutline: string
+  other: string
   regions: string[]
 }
 
@@ -22,9 +22,9 @@ export function readPalette(regions: readonly RegionMeta[]): Palette {
     ink2: v('--ink-2'),
     ink3: v('--ink-3'),
     link: v('--link'),
-    readOutline: v('--status-read-outline'),
-    wantPip: v('--status-want-pip'),
-    unread: v('--glyph-unread'),
+    wantOutline: v('--status-want-outline'),
+    selectedOutline: v('--status-selected-outline'),
+    other: v('--glyph-other'),
     regions: regions.map((r) => v(`--${r.hue}`)),
   }
 }
